@@ -3,11 +3,16 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:aop="http://www.springframework.org/schema/aop"
 	xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:context="http://www.springframework.org/schema/context"
 	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
 		http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-4.3.xsd
 		http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.3.xsd">
    
    <!-- Root Context: defines shared resources visible to all other web components -->
+
+	<!-- ${...} 값을 환경변수/JVM 시스템 프로퍼티에서 치환 (DB 자격증명은 코드에 두지 않음) -->
+	<context:property-placeholder />
    
    <!-- 프로젝트 전반적으로 사용할
           DB 연결 관련 내용(JDBC, DBCP, MyBatis), AOP, 트랜잭션 처리,
@@ -22,8 +27,8 @@
 	<bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
 	   <property name="driverClassName" value="oracle.jdbc.OracleDriver" />
 	   <property name="url" value="jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCPS)(HOST=adb.ap-chuncheon-1.oraclecloud.com)(PORT=1522)))(CONNECT_DATA=(SERVICE_NAME=g59a3d9a9e02179_dynamite_high.adb.oraclecloud.com)))" />
-	   <property name="username" value="admin"/>
-	   <property name="password" value="Dynamite1234"/>
+	   <property name="username" value="${ORACLE_DB_USERNAME}"/>
+	   <property name="password" value="${ORACLE_DB_PASSWORD}"/>
 	   <property name="defaultAutoCommit" value="false" />
 			 
 		 <!--커넥션풀설정-->
